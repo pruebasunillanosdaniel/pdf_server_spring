@@ -1,14 +1,9 @@
 package graficos;
 
-import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map.Entry;
-
 import org.knowm.xchart.BitmapEncoder;
-import org.knowm.xchart.DialChart;
- import org.knowm.xchart.BitmapEncoder.BitmapFormat;
+import org.knowm.xchart.BitmapEncoder.BitmapFormat;
 import org.knowm.xchart.internal.chartpart.Chart;
 
 public abstract class   Graficos_servidor {

@@ -12,9 +12,7 @@ import main.pdf.Json_pdf;
 
 import java.util.ArrayList;
 
-import org.springframework.boot.context.properties.bind.BindResult;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
+ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 
@@ -28,7 +26,7 @@ import org.springframework.validation.BindingResult;
      public ResponseEntity< ?>   Crear_pdf(@Valid @RequestBody Json_pdf user,BindingResult ERROR_ESTRUCTURA) {
     	System.out.println(user);
     	if (ERROR_ESTRUCTURA.hasErrors()) {
-    		ArrayList s = new ArrayList<String>();
+    		ArrayList<String> s = new ArrayList<String>();
     		ERROR_ESTRUCTURA.getFieldErrors().forEach( v-> {s.add(v.getDefaultMessage())  ; });
     		return new ResponseEntity<> ( s,HttpStatus.BAD_REQUEST  );
     	}

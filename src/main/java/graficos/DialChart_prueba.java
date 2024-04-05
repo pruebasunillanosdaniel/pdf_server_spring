@@ -2,12 +2,10 @@ package graficos;
 
 import java.awt.Color;
 import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map.Entry;
+ import java.util.Map.Entry;
 
 import org.knowm.xchart.DialChart;
-import org.knowm.xchart.PieChart;
-import org.knowm.xchart.style.colors.SeriesColors;
+ 
 
 public class DialChart_prueba extends Graficos_servidor {
 

@@ -4,27 +4,20 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
-import java.util.Map;
-
+ 
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.cos.COSArray;
-import org.apache.pdfbox.cos.COSBase;
-import org.apache.pdfbox.cos.COSDictionary;
-import org.apache.pdfbox.cos.COSInteger;
-import org.apache.pdfbox.cos.COSName;
+ import org.apache.pdfbox.cos.COSDictionary;
+ import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.pdmodel.PDDocumentCatalog;
-import org.apache.pdfbox.pdmodel.PDPage;
-import org.apache.pdfbox.pdmodel.PDPageContentStream;
-import org.apache.pdfbox.pdmodel.common.PDPageLabels;
-import org.apache.pdfbox.pdmodel.common.PDRectangle;
+  import org.apache.pdfbox.pdmodel.PDPageContentStream;
+ import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 import org.apache.pdfbox.pdmodel.interactive.form.PDAcroForm;
 import org.apache.pdfbox.pdmodel.interactive.form.PDCheckBox;
 import org.apache.pdfbox.pdmodel.interactive.form.PDField;
 import org.apache.pdfbox.pdmodel.interactive.form.PDTextField;
-import org.apache.pdfbox.pdmodel.interactive.measurement.PDNumberFormatDictionary;
-
+ 
 public class Insert_filds {
 
 	public <T> byte[] Insertar(String Nombre, String Templete, HashMap<String, T> Mapa) {
@@ -91,9 +84,9 @@ public class Insert_filds {
 		float x = rectangulo.getLowerLeftX();
 		float y = rectangulo.getLowerLeftY();
 		  
-		COSDictionary page_n = doc.getPage(0).getCOSObject();
-		COSArray page_n_array = (COSArray) diccionario_casilla.getDictionaryObject(COSName.RECT);
- 		PDRectangle page_rect = new   PDRectangle(Datos_rectangulo);
+		//COSDictionary page_n = doc.getPage(0).getCOSObject();
+		//COSArray page_n_array = (COSArray) diccionario_casilla.getDictionaryObject(COSName.RECT);
+ 		//PDRectangle page_rect = new   PDRectangle(Datos_rectangulo);
  
  		float yy = rectangulo.getLowerLeftY();	
  		int num_doc = doc.getNumberOfPages();

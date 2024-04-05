@@ -1,20 +1,15 @@
 package main.pdf;
 
  import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
+ import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
-
+ 
 import io.micrometer.common.lang.NonNull;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
+ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
-import lombok.Data;
+ import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.Singular;
 @Getter
 @Setter
 @Data
@@ -48,7 +43,7 @@ class Json_mapa{
 }
 
 @Data
-class Json_value <T> {
+class Json_value <T>  {
 	String Key;
 	T Value;
 }
