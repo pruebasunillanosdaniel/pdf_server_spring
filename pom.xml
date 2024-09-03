@@ -1,18 +1,46 @@
-<project xmlns="https://maven.apache.org/POM/4.0.0"
+ <project xmlns="https://maven.apache.org/POM/4.0.0"
 	xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="https://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"
 >
 	<modelVersion>4.0.0</modelVersion>
-	<groupId>gRPC_pdf</groupId>
-	<artifactId>gRPC_pdf</artifactId>
+	<groupId>Pdf_sistema</groupId>
+	<artifactId>Pdf_sistema</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<dependencies>
+	<repositories>
+		<repository>
+		    <id>jitpack.io</id>
+		    <url>https://jitpack.io</url>
+		</repository>
+	</repositories>
 
+
+
+	<dependencies>
+        <!-- https://mvnrepository.com/artifact/io.minio/minio -->
+        <dependency>
+            <groupId>io.minio</groupId>
+            <artifactId>minio</artifactId>
+            <version>8.5.11</version>
+        </dependency>
 		<dependency>
 			<groupId>org.apache.pdfbox</groupId>
 			<artifactId>pdfbox</artifactId>
 			<version>3.0.1</version>
+            <exclusions>
+            <exclusion>
+                <groupId>commons-logging</groupId>
+                <artifactId>commons-logging</artifactId>
+            </exclusion>
+        </exclusions>
 		</dependency>
+
+		<!-- https://mvnrepository.com/artifact/org.apache.pdfbox/xmpbox -->
+<dependency>
+    <groupId>org.apache.pdfbox</groupId>
+    <artifactId>xmpbox</artifactId>
+    <version>3.0.3</version>
+</dependency>
+
 		<dependency>
 			<groupId>org.knowm.xchart</groupId>
 			<artifactId>xchart</artifactId>
@@ -40,6 +68,22 @@
 			<version>3.2.2</version>
 		</dependency>
 
+		<dependency>
+	    <groupId>com.github.kenglxn.QRGen</groupId>
+	    <artifactId>android</artifactId>
+	    <version>3.0.1</version>
+	</dependency>
+
+	<!-- https://mvnrepository.com/artifact/com.google.zxing/core -->
+<dependency>
+    <groupId>com.google.zxing</groupId>
+    <artifactId>core</artifactId>
+    <version>3.5.3</version>
+</dependency>
+
 	</dependencies>
+
+
+	
 
 </project>
