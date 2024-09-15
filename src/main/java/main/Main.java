@@ -19,9 +19,10 @@ import org.springframework.web.bind.annotation.RestController;
  	}
 	 
 	
-	@SuppressWarnings("unchecked")
-	public <V> void  probar() throws Exception{
+	//@SuppressWarnings("unchecked")
+	public <V> void  probar() throws Exception{ 
 		//FileInputStream imagen = new FileInputStream("/home/servidor/Escritorio/pruebapdf/img.jpeg");
+		/* 
 		HashMap<String,V> mapa  = new HashMap<String,V>();
 		Insert_filds var = new Insert_filds();
 		
@@ -45,7 +46,7 @@ import org.springframework.web.bind.annotation.RestController;
 		mapa.put("texto", (V)"este es un texto ignorenme solo quiero dormir");
  
 		//var.Insertar("nuevo.pdf", "/home/servidor/Escritorio/pruebapdf/pdf.pdf", mapa);
-		
+		*/
  
 	}
 
