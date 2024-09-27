@@ -18,15 +18,14 @@ public class PieChar_servidor extends Graficos_servidor {
 	public PieChar_servidor(int w , int h ,String title) {
 	
 		p =  new PieChart(w,h);
-	 
+		p.setTitle(title);
  
 	}
 	
  
 	public void Add(HashMap<String, Float> data, String[] colores, String xlabel, String ylabel)
 			throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException, SecurityException {
-		// TODO Auto-generated method stub
-		 for ( Entry<String, Float>  u : data.entrySet()) {
+ 		 for ( Entry<String, Float>  u : data.entrySet()) {
 			( (PieChart) p).addSeries(u.getKey(), u.getValue()); 
 		}
 		 

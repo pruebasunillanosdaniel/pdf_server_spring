@@ -1,30 +1,19 @@
-package main;
+package main.pdf;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import jakarta.validation.Valid;
-import jakarta.websocket.server.PathParam;
-import main.pdf.Insert_filds;
-import main.pdf.Json_pdf;
+import main.request.Json_pdf;
 import minio_client.Cliente_minio;
 import utils.utilidades;
-
-import java.util.Calendar;  
-
 import java.util.ArrayList;
 import java.util.HashMap;
-
 import org.apache.pdfbox.pdmodel.PDDocument;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -51,10 +40,8 @@ public class Server {
 			PDDocument doc =Insert_filds.Get_documeto_bytes(datos);
 			metadatos.put("Simag_user_get", user_id);
 			metadatos.put("Simag_time_export",  utilidades.getTimeIso());
-
 			Insert_filds.Metadatos_externos(doc,metadatos);
 			doc=Insert_filds.InsertQr(doc, user_id );
-			
 			HttpHeaders responseHeaders = new HttpHeaders();
 			responseHeaders.set("Content-Type", " application/pdf");
     		return new ResponseEntity<> (  Insert_filds.toBytes(doc),responseHeaders,HttpStatus.OK  );
@@ -67,9 +54,10 @@ public class Server {
 		
 		 
 	}
-
+	
 	@PostMapping 
-     public ResponseEntity< ?>   Crear_pdf(  @RequestBody Json_pdf user,BindingResult ERROR_ESTRUCTURA) {
+	/*Creacion de archiovos con formularios */
+     public ResponseEntity< ?>   Creacion_pdf_filds(  @RequestBody Json_pdf user,BindingResult ERROR_ESTRUCTURA) {
     	System.out.println("Empieza pdf render");
     	if (ERROR_ESTRUCTURA.hasErrors()) {
     		ArrayList<String> s = new ArrayList<String>();

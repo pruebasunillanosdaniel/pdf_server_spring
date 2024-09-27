@@ -21,7 +21,8 @@ public class XY_CHART_servidor  extends Graficos_servidor{
 		}
 		 
 		 Color[] colores_pedidos = new Color[colores.length];
-		 for (int i = 0; i < colores.length; i++)colores_pedidos[i]=(Color)Color.class
+		 for (int i = 0; i < colores.length; i++)
+		 colores_pedidos[i]=(Color)Color.class
 				 .getField(colores[i].toUpperCase())
 				 .get(null);
 		 p.setXAxisTitle(xlabel);

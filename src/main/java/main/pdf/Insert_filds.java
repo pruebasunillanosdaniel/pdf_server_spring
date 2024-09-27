@@ -2,15 +2,11 @@ package main.pdf;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
-
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.cos.COSArray;
 import org.apache.pdfbox.cos.COSDictionary;
@@ -38,8 +34,8 @@ import org.apache.xmpbox.xml.XmpSerializer;
 import javax.xml.transform.TransformerException;
 
 import minio_client.Cliente_minio;
-import net.glxn.qrgen.android.QRCode;
 import net.glxn.qrgen.core.image.ImageType;
+import net.glxn.qrgen.javase.QRCode; 
 
 public class Insert_filds {
 
@@ -148,18 +144,18 @@ public class Insert_filds {
 
 	}
 
-	public static PDDocument InsertQr(PDDocument doc , String key) throws Exception {
+	public static PDDocument InsertQr(PDDocument doc, String key) throws Exception {
 
 		PDPage pagina_qr = new PDPage();
-		ByteArrayOutputStream b = QRCode.from(key).to(ImageType.JPG).stream();
+		ByteArrayOutputStream b =  QRCode.from(key).to(ImageType.JPG).stream();
 		PDImageXObject image_pdf = PDImageXObject.createFromByteArray(doc, b.toByteArray(), "qr-" + key);
 		doc.addPage(pagina_qr);
 		PDPageContentStream contentStream = new PDPageContentStream(doc, pagina_qr,
 				PDPageContentStream.AppendMode.APPEND, true);
 		PDRectangle pagina_tam = pagina_qr.getBBox();
 		float size = 250.0f;
-		float x = pagina_tam.getLowerLeftX();
-		float y = pagina_tam.getLowerLeftY();
+		float x = (pagina_tam.getWidth()/2 )-125;
+		float y = (pagina_tam.getHeight()/2)-125;
 		contentStream.drawImage(image_pdf, x, y, size, size);
 		contentStream.close();
 
@@ -184,12 +180,12 @@ public class Insert_filds {
 			throws TransformerException, IOException {
 		PDDocumentInformation info = new PDDocumentInformation();
 		info.setModificationDate(Calendar.getInstance());
-		custom_metadata.forEach((key, value) -> { 
-		//inserta metadata
+		custom_metadata.forEach((key, value) -> {
+			// inserta metadata
 			info.setCustomMetadataValue(key, value);
 		});
 		XMPMetadata metadata = XMPMetadata.createXMPMetadata();
-	    //añade los valores anteriores del documento
+		// añade los valores anteriores del documento
 		AdobePDFSchema pdfSchema = metadata.createAndAddAdobePDFSchema();
 		pdfSchema.setKeywords(info.getKeywords());
 		pdfSchema.setProducer(info.getProducer());
@@ -204,7 +200,7 @@ public class Insert_filds {
 		dcSchema.setTitle(info.getTitle());
 		dcSchema.addCreator(info.getCreator());
 		dcSchema.setDescription(info.getSubject());
-		//añade los datos al documento
+		// añade los datos al documento
 		PDMetadata metadataStream = new PDMetadata(doc);
 		PDDocumentCatalog catalog = doc.getDocumentCatalog();
 		XmpSerializer serializer = new XmpSerializer();
@@ -216,11 +212,47 @@ public class Insert_filds {
 
 	}
 
-	public static byte[] toBytes (PDDocument doc) throws IOException{
+	public static byte[] toBytes(PDDocument doc) throws IOException {
 
 		ByteArrayOutputStream salida = new ByteArrayOutputStream();
 		doc.save(salida);
- 		doc.close();
+		doc.close();
 		return salida.toByteArray();
 	}
+
+	public static PDDocument Pdf_header_footer(PDDocument doc) throws IOException {
+		int allPages = doc.getNumberOfPages();
+		// PDFont font = PDType1Font.HELVETICA_BOLD;
+		InputStream b = Insert_filds.class.getResourceAsStream("proyecto_logo.png");
+		if (b == null) {
+			throw new IOException("Error en la escritura de el archivo");
+		}
+		PDImageXObject img = (PDImageXObject) PDImageXObject.createFromByteArray(doc, b.readAllBytes(), "encabezado");
+		PDPage p = (PDPage) doc.getPage(0);
+		float media = (p.getMediaBox().getWidth() - p.getMediaBox().getHeight()) / 2;
+
+		for (int i = 0; i < allPages; i++) {
+			PDPage page = (PDPage) doc.getPage(i);
+			PDRectangle pageSize = page.getMediaBox();
+			PDPageContentStream contentStream = new PDPageContentStream(doc, page);
+			contentStream.beginText();
+			// set font and font size
+			contentStream.moveTo(media, 100);
+			contentStream.drawImage(img, allPages, allPages, i, i);
+			// contentStream.endText();
+			// contentStream.
+			contentStream.close();
+		}
+
+		return doc;
+
+	}
+
+	public static PDDocument Crear_documento() throws IOException {
+	 
+		return null;
+
+
+	}
+
 }

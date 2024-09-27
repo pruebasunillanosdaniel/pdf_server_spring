@@ -1,4 +1,4 @@
-package main.pdf;
+package main.request;
 
 import java.util.HashMap;
 import java.util.List;
@@ -10,6 +10,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
+import main.pdf.Insert_filds;
 
 @Getter
 @Setter
@@ -36,11 +37,9 @@ public class Json_pdf<T> {
 
 
 	public boolean Crear_pdf() throws Throwable {
-
 		Insert_filds id = new Insert_filds();
 		HashMap<String, String> m = new HashMap<String, String>(this.parametros);
 		return id.Insertar_filds(this.nombre_nuevo,this. templete,this.bucket, m,usuario);
-
 	}
 
 }

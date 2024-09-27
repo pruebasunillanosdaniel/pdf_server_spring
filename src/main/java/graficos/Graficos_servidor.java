@@ -16,12 +16,13 @@ public abstract class   Graficos_servidor {
 		
  
 	
-	public   byte[] Return_image() throws IOException {
+	public   ByteArrayOutputStream  Return_Jpg() throws IOException {
 		// TODO Auto-generated method stub
  
 		ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
 		BitmapEncoder.saveBitmap(p, byteArrayOutputStream, BitmapFormat.JPG);
-		return byteArrayOutputStream.toByteArray() ;
+		byteArrayOutputStream.flush();
+		return  byteArrayOutputStream;
 	}
 
 	
