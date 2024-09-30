@@ -4,6 +4,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.xmlgraphics.io.Resource;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -19,7 +21,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.helger.pdflayout.PDFCreationException;
 
- import main.request.Reportes_json;
+import main.pdf.Insert_filds;
+import main.request.Reportes_json;
 
 @RestController
 @RequestMapping("/formatos")
@@ -40,6 +43,8 @@ if (ERROR_ESTRUCTURA.hasErrors()) {
         byte[] datos;
         try {
             datos = r.crear_informe_basico().toByteArray();
+            PDDocument d= Insert_filds.Password(Loader.loadPDF(datos),"1234567");
+            datos=Insert_filds.toBytes(d);
             return ResponseEntity.ok()
             .contentType(MediaType.APPLICATION_OCTET_STREAM)
             .contentLength( datos.length)

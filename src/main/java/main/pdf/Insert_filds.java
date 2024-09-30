@@ -168,7 +168,7 @@ public class Insert_filds {
 		int keyLength = 256;
 		ap.setCanModify(false);
 		ap.setCanExtractContent(false);
-		StandardProtectionPolicy spp = new StandardProtectionPolicy(password, "", ap);
+		StandardProtectionPolicy spp = new StandardProtectionPolicy(password, password, ap);
 		spp.setEncryptionKeyLength(keyLength);
 		doc.protect(spp);
 
