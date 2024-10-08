@@ -1,0 +1,86 @@
+package main.formatos_pdf;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+
+import com.helger.pdflayout.PDFCreationException;
+
+import graficos.PieChar_servidor;
+import main.request.Reportes_json;
+
+public class informe_metodos {
+
+    private Reportes_json r;
+    public informe_metodos(Reportes_json r){
+        this.r=r;
+    }   
+
+
+	private   List<Float> size_table ;
+	public  ByteArrayOutputStream informe_seleccion () throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException, SecurityException, IOException, PDFCreationException{
+		switch (r.getTipo()) {
+			case "basico":
+				 return crear_informe_basico();
+			case "pie":
+				 return pie();
+            
+			default:
+				return crear_informe_basico();
+		}
+
+	}
+
+	private boolean probar_sizedatos(){
+
+		int f =  (r.getDatos().stream().map((s)->s.size()).reduce(0,(s,n)->{
+			if (n!=r.getCabezera().size())
+				return 0;
+			return s+1;
+		}));
+		if (f!=r.getDatos().size())
+			return false;
+ 		return true;
+	}
+	public ByteArrayOutputStream crear_informe_basico() throws IOException, PDFCreationException, IllegalArgumentException, IllegalAccessException, NoSuchFieldException, SecurityException{
+		formato_plantilla fp = new formato_plantilla();
+ 		PieChar_servidor g = new PieChar_servidor(500, 500, r.getTitulo());
+		 HashMap<String,Float> img =new HashMap<String,Float>();
+		img.put("Mujeres", 10f);
+		img.put("Hombres", 90f);
+		g.Add( img, new String[]{"RED","BLUE"}, r.getTitulo(), r.getTitulo());
+		fp.Imagen(new ByteArrayInputStream(g.Return_Jpg().toByteArray()), 500, 500);
+		fp.Celdas(r.getCabezera() ,  r.getDatos(),size_table );
+ 		return fp.build();
+	}
+	 
+
+	public ByteArrayOutputStream pie() throws IOException, PDFCreationException, IllegalArgumentException, IllegalAccessException, NoSuchFieldException, SecurityException{
+		formato_plantilla fp = new formato_plantilla();
+ 		PieChar_servidor g = new PieChar_servidor(200, 200, r.getTitulo());
+		 HashMap<String,Float> img =new HashMap<String,Float>();
+		
+		 if (r.getDatos().get(0).size()!=1  || !probar_sizedatos()  )
+		 	throw new IOException("tamaño superior al indicado");
+		  for (int i = 0; i < r.getDatos().get(0).size(); i++) {
+				img.put(r.getCabezera().get(i), Float.valueOf(r.getDatos().get(0).get(i)));
+			}
+		g.Add( img, new String[]{"RED","BLUE"}, r.getTitulo(), r.getTitulo());
+		fp.Imagen(new ByteArrayInputStream(g.Return_Jpg().toByteArray()), 200, 500);
+		fp.Celdas(r.getCabezera() ,  r.getDatos(),  size_table
+		);
+		//datos.values().stream().map(s->Float.toString(s)).collect(Collectors.toList()) );
+		return fp.build();
+	}
+	 
+	public ByteArrayOutputStream tabla() throws IOException, PDFCreationException, IllegalArgumentException, IllegalAccessException, NoSuchFieldException, SecurityException{
+		formato_plantilla fp = new formato_plantilla();
+ 		 if ( !probar_sizedatos()  )
+		 	throw new IOException("tamaño superior al indicado");  
+		fp.Celdas(r.getCabezera() ,r.getDatos(),size_table);
+ 		return fp.build();
+	}
+
+}

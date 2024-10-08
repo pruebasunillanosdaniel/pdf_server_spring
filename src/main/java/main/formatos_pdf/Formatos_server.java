@@ -13,8 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
+ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,7 +25,7 @@ import main.request.Reportes_json;
 
 @RestController
 @RequestMapping("/formatos")
-public class Formatos {
+public class Formatos_server {
     @PostMapping
 
     public ResponseEntity<?> CrearFormatos( @RequestBody Reportes_json user,BindingResult ERROR_ESTRUCTURA){
@@ -42,8 +41,9 @@ if (ERROR_ESTRUCTURA.hasErrors()) {
         Reportes_json r = user;
         byte[] datos;
         try {
-            datos = r.crear_informe_basico().toByteArray();
-            PDDocument d= Insert_filds.Password(Loader.loadPDF(datos),"1234567");
+            informe_metodos m = new informe_metodos(r);
+            datos = m.informe_seleccion().toByteArray();
+            PDDocument d= Insert_filds.Password(Loader.loadPDF(datos),r.getPassword());
             datos=Insert_filds.toBytes(d);
             return ResponseEntity.ok()
             .contentType(MediaType.APPLICATION_OCTET_STREAM)
