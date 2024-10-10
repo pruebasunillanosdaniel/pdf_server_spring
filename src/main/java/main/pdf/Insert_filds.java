@@ -51,7 +51,7 @@ public class Insert_filds {
 			Cliente_minio cliente = new Cliente_minio();
 			try (PDDocument doc1 = Loader.loadPDF(cliente.Get_data(Templete));) {
 
-				PDAcroForm acroForm = doc1.getDocumentCatalog().getAcroForm();
+				PDAcroForm acroForm = doc1.getDocumentCatalog().getAcroForm(); 
 				if (acroForm == null)
 					throw new Exception("no hay forms  ");
 
