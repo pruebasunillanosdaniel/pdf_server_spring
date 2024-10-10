@@ -57,7 +57,8 @@ public class Server {
 	
 	@PostMapping 
 	/*Creacion de archiovos con formularios */
-     public ResponseEntity< ?>   Creacion_pdf_filds(  @RequestBody Json_pdf user,BindingResult ERROR_ESTRUCTURA) {
+     public ResponseEntity< ?>   Creacion_pdf_filds(  @RequestBody Json_pdf user,
+	 BindingResult ERROR_ESTRUCTURA) {
     	System.out.println("Empieza pdf render");
     	if (ERROR_ESTRUCTURA.hasErrors()) {
     		ArrayList<String> s = new ArrayList<String>();
