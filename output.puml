@@ -1,0 +1,111 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Json_mapa{
+Key : String
+Value : String
+}
+class informe_metodos{
+- r : Reportes_json
+- size_table : List<Float>
++ informe_metodos(r : Reportes_json)
++ informe_seleccion() : ByteArrayOutputStream
+- probar_sizedatos() : boolean
++ crear_informe_basico() : ByteArrayOutputStream
++ pie() : ByteArrayOutputStream
++ tabla() : ByteArrayOutputStream
+}
+class Main{
++ {static} main(args : String[]) : void
++ probar() : void
+}
+class Cliente_minio{
++ {static} formatos : String
+- minioClient : MinioClient
+- accessKeyID : String
+- secretAccessKey : String
++ Cliente_minio()
++ Get_data(formato : String) : byte[]
++ Put_data(in : InputStream, bucket : String, Nombre : String) : void
+}
+class Reportes{
++ {static} Reportes(Informe_pedido : String) : ByteArrayOutputStream
+}
+class utils{
++ ping() : ResponseEntity<?>
+}
+class Reportes_json{
+- datos : List<List<String>>
+- cabezera : List<String>
+- titulo : String
+- tipo : String
+- password : String
+}
+class formato_plantilla{
+- aPS1 : PLPageSet
+- aPageLayout : PageLayoutPDF
++ formato_plantilla()
+- Cabezera() : void
++ Celdas(cabezera : List<String>, datos : List<List<String>>, size_fixed : List<Float>) : void
++ Imagen(img : ByteArrayInputStream, h : Integer, w : Integer) : void
++ build() : ByteArrayOutputStream
+}
+class Graficos_servidor{
++ p : Chart
++ Return_Jpg() : ByteArrayOutputStream
+}
+class TestClass{
++ TestBasico() : void
+}
+class DialChart_prueba{
++ DialChart_prueba(w : int, h : int)
++ Add(data : HashMap<String,Float>, colores : String[], xlabel : String, ylabel : String) : void
+}
+DialChart_prueba --|> Graficos_servidor
+class Json_value{
+Key : String
+Value : T
+}
+class XY_CHART_servidor{
++ XY_CHART_servidor(w : int, h : int, title : String)
++ Add(data : HashMap<String,double[]>, xdata : double[], colores : String[], xlabel : String, ylabel : String) : void
+}
+XY_CHART_servidor --|> Graficos_servidor
+class Formatos_server{
++ CrearFormatos(user : Reportes_json, ERROR_ESTRUCTURA : BindingResult) : ResponseEntity<?>
+}
+class Server{
++ probar_ip() : String
++ Get_pdf(bucket_info : String, user_id : String) : ResponseEntity<?>
++ Creacion_pdf_filds(user : Json_pdf, ERROR_ESTRUCTURA : BindingResult) : ResponseEntity<?>
+}
+class utilidades{
++ {static} getTimeIso() : String
+}
+class Json_pdf{
+- templete : String
+- nombre_nuevo : String
+- parametros : Map<String,String>
+- imagenes : List<Json_mapa>
+- bucket : String
+- usuario : String
++ Crear_pdf() : boolean
+}
+class Insert_filds{
++ {static} Get_documeto_bytes(datos : byte[]) : PDDocument
++ Insertar_filds(Nombre : String, Templete : String, bucket : String, Mapa : HashMap<String,T>, usuario : String) : boolean
++ Save_image(doc : PDDocument, nombre : String, casilla : PDField, image : byte[]) : void
++ {static} InsertQr(doc : PDDocument, key : String) : PDDocument
++ {static} Password(doc : PDDocument, password : String) : PDDocument
++ {static} Metadatos_externos(doc : PDDocument, custom_metadata : HashMap<String,String>) : void
++ {static} toBytes(doc : PDDocument) : byte[]
++ {static} Pdf_header_footer(doc : PDDocument) : PDDocument
++ {static} Crear_documento() : PDDocument
+}
+class PieChar_servidor{
++ PieChar_servidor(w : int, h : int, title : String)
++ Add(data : HashMap<String,Float>, colores : String[], xlabel : String, ylabel : String) : void
+}
+PieChar_servidor --|> Graficos_servidor
+
+informe_metodos--"- r" Reportes_json
+@enduml
