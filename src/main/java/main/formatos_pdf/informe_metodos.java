@@ -20,19 +20,20 @@ public class informe_metodos {
 
 
 	private   List<Float> size_table ;
-	public  ByteArrayOutputStream informe_seleccion () throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException, SecurityException, IOException, PDFCreationException{
+	 public  ByteArrayOutputStream informe_seleccion () throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException, SecurityException, IOException, PDFCreationException{
 		switch (r.getTipo()) {
 			case "basico":
 				 return crear_informe_basico();
 			case "pie":
 				 return pie();
-            
+			case "tabla":
+				 return tabla();
 			default:
 				return crear_informe_basico();
 		}
 
 	}
-
+	 
 	private boolean probar_sizedatos(){
 
 		int f =  (r.getDatos().stream().map((s)->s.size()).reduce(0,(s,n)->{
