@@ -54,7 +54,7 @@ public class formato_plantilla {
         750,
         50);
         PLHBox aPageHeader = new PLHBox().setID("pageheader");
-        aPageHeader.addColumn( d, WidthSpec. abs(100));
+        aPageHeader.addColumn( d, WidthSpec. abs(60));
         this.aPS1.setPageHeader(aPageHeader);
         //this.aPageLayout.addPageSet(aPS1);
     }
@@ -79,9 +79,9 @@ public class formato_plantilla {
         ArrayList <PLTableCell> o = new ArrayList<PLTableCell>() ;
         o.add(    new PLTableCell (new PLText ("N°", r14b).setPadding (1) .setFillColor (PLColor.GRAY)));
         cabezera.forEach(s ->{
-          o.add(    new PLTableCell (new PLText (s, r14b).setPadding (1) .setFillColor (PLColor.CYAN)));     
+          o.add(    new PLTableCell (new PLText (s, r14b)));     
         } );
-        PLTableRow r =  aTable.addAndReturnRow( o);     
+       aTable.addRow( o);     
       
       for (int j = 0; j < datos.size(); j++) {
         List<PLTableCell> a =   datos.get(j).stream().
@@ -89,8 +89,7 @@ public class formato_plantilla {
                new PLTableCell (new PLText ( s, r10b))
         ). 
         collect(Collectors.toList());
-
-
+        // AGREGAR COLUMNA ID CON SU ID 
         a.add(0, new PLTableCell (new PLText (  Integer.toString(j) , r10b)));
         aTable.addRow ( a   );      
       }
