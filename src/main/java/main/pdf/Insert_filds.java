@@ -110,6 +110,79 @@ public class Insert_filds {
 
 	}
 
+
+	public <T>  byte[] Insertar_filds_data(String Nombre, String Templete, String bucket,
+			HashMap<String, T> Mapa, String usuario) throws Throwable {
+
+		try {
+			//
+			Cliente_minio cliente = new Cliente_minio();
+			try (PDDocument doc1 = Loader.loadPDF(cliente.Get_data(Templete));) {
+
+				PDAcroForm acroForm = doc1.getDocumentCatalog().getAcroForm(); 
+				if (acroForm == null)
+					throw new Exception("no hay forms  ");
+
+				Mapa.forEach((key, value) -> {
+					try {
+
+						System.out.println(key);
+						PDField par = acroForm.getField(key);
+						if (par == null)
+							return;
+
+						if (value instanceof byte[]) {
+							Save_image(doc1, key, par, (byte[]) value);
+							return;
+						}
+						if (par instanceof PDCheckBox) {
+							((PDCheckBox) par).check();
+						}
+
+						if (value instanceof String) {
+							if (par instanceof PDTextField) {
+								par.setValue((String) value);
+							}
+							return;
+						}
+					} catch (IOException e) {
+						e.printStackTrace();
+					}
+				});
+
+				HashMap<String, String> mapa = new HashMap<String, String>();
+				mapa.put("usuario", usuario);
+				mapa.put("Simag_entrada", new Date().toString());
+
+				Insert_filds.Metadatos_externos(doc1, mapa);
+				ByteArrayOutputStream salida = new ByteArrayOutputStream();
+
+				doc1.save(salida);
+
+				// doc1.save("/home/servidor/Escritorio/pruebapdf/nuevo.pdf");
+				byte[] salidab= salida.toByteArray();
+				doc1.close();
+				ByteArrayInputStream entrada = new ByteArrayInputStream(salidab);
+				cliente.Put_data(entrada, bucket, Nombre);
+				return salidab;
+			} catch (IOException e) {
+
+				System.err.println(e.getMessage());
+				e.printStackTrace();
+			}
+
+		} catch (Exception e) {
+			throw e;
+		}
+
+		return null;
+
+	}
+
+
+
+
+
 	public void Save_image(PDDocument doc, String nombre, PDField casilla, byte[] image) {
 		COSDictionary diccionario_casilla = casilla.getCOSObject();
 		COSArray Datos_rectangulo = (COSArray) diccionario_casilla.getDictionaryObject(COSName.RECT);
@@ -176,17 +249,36 @@ public class Insert_filds {
 
 	}
 
-	public static void Metadatos_externos(PDDocument doc, HashMap<String, String> custom_metadata)
+	public static PDDocument Metadatos_externos(PDDocument doc, HashMap<String, String> custom_metadata)
 			throws TransformerException, IOException {
-		PDDocumentInformation info = new PDDocumentInformation();
-		info.setModificationDate(Calendar.getInstance());
+		PDDocumentInformation info =  doc.getDocumentInformation();
+
+	
 		custom_metadata.forEach((key, value) -> {
 			// inserta metadata
 			info.setCustomMetadataValue(key, value);
+			System.out.println("keys"+key+""+value);
 		});
 		XMPMetadata metadata = XMPMetadata.createXMPMetadata();
 		// añade los valores anteriores del documento
+		System.out.println(info.getKeywords());
+		System.out.println(info.getProducer());
+
 		AdobePDFSchema pdfSchema = metadata.createAndAddAdobePDFSchema();
+
+		if(info.getKeywords()==null){
+		info.setModificationDate(Calendar.getInstance());
+		info.setTitle("Informe Siftag");
+		info.setSubject("Informe Sistag a pedido del usuario");
+		info.setAuthor("Siftag");
+		info.setCreator("SIFTAG");
+		info.setProducer("SIFTAG");
+		info.setKeywords("SIFTAG");
+		info.setCreationDate(Calendar.getInstance());
+		info.setModificationDate(Calendar.getInstance());
+		info.setTrapped("Unknown");
+		}
+
 		pdfSchema.setKeywords(info.getKeywords());
 		pdfSchema.setProducer(info.getProducer());
 
@@ -209,7 +301,7 @@ public class Insert_filds {
 		metadataStream.importXMPMetadata(out.toByteArray());
 		catalog.setMetadata(metadataStream);
 		doc.setDocumentInformation(info);
-
+		return doc;
 	}
 
 	public static byte[] toBytes(PDDocument doc) throws IOException {

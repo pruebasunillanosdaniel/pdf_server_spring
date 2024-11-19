@@ -1,11 +1,10 @@
  <project xmlns="https://maven.apache.org/POM/4.0.0"
 	xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="https://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"
->
+	xsi:schemaLocation="https://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>Pdf_sistema</groupId>
 	<artifactId>Pdf_sistema</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.1.0</version>
 	<repositories>
 		<repository>
 		    <id>jitpack.io</id>
@@ -29,7 +28,7 @@
 					<groupId>commons-logging</groupId>
 					<artifactId>commons-logging</artifactId>
 				</exclusion>
-        </exclusions>
+       		 </exclusions>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.pdfbox</groupId>
@@ -67,17 +66,33 @@
 			<artifactId>spring-data-jpa</artifactId>
 			<version>3.2.2</version>
 		</dependency>
-
+		<dependency>
+			<groupId>org.apache.xmlgraphics</groupId>
+			<artifactId>batik-all</artifactId>
+			<version>1.18</version>
+		</dependency>
 		<dependency>
 	    <groupId>com.github.kenglxn.QRGen</groupId>
 	    <artifactId>javase</artifactId>
 	    <version>3.0.1</version>
+		       <exclusions>
+				<exclusion>
+					<groupId>commons-logging</groupId>
+					<artifactId>commons-logging</artifactId>
+				</exclusion>
+       		 </exclusions>
 		</dependency>
 
  		<dependency>
 			<groupId>com.google.zxing</groupId>
 			<artifactId>core</artifactId>
 			<version>3.5.3</version>
+			       <exclusions>
+				<exclusion>
+					<groupId>commons-logging</groupId>
+					<artifactId>commons-logging</artifactId>
+				</exclusion>
+       		 </exclusions>
 		</dependency>
 
 		<dependency>
@@ -90,8 +105,9 @@
 					<artifactId>commons-logging</artifactId>
 				</exclusion>
         	</exclusions>
-		</dependency>
+	</dependency>
+ 
 </dependencies>
   
-
+  
 </project>

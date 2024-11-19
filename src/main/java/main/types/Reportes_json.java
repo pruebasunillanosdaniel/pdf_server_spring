@@ -1,24 +1,14 @@
-package main.request;
+package main.types;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
+
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
-import com.helger.pdflayout.PDFCreationException;
 
-import graficos.PieChar_servidor;
-import io.micrometer.common.lang.NonNull;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
-import main.formatos_pdf.formato_plantilla;
 
 
 @Getter
@@ -35,8 +25,11 @@ public class Reportes_json {
 	@NotBlank(message = "tipo no enviados correctamente")
 	@NotNull(message = "tipo no enviados correctamente")
 	private String tipo;
+	private String user;
 
 	private String password;
+	private List<  String> colores;
+	private List<  Float> sizes;
 
 
 	 

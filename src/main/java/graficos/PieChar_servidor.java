@@ -23,11 +23,18 @@ public class PieChar_servidor extends Graficos_servidor {
  		 for ( Entry<String, Float>  u : data.entrySet()) {
 			( (PieChart) p).addSeries(u.getKey(), u.getValue()); 
 		}
-		 
-		 Color[] colores_pedidos = new Color[colores.length];
+		Color[] colores_pedidos ; 
+		if(colores !=null &&colores.length>0){ 
+		 colores_pedidos = new Color[colores.length];
 		 for (int i = 0; i < colores.length; i++)colores_pedidos[i]=(Color)Color.class
 				 .getField(colores[i].toUpperCase())
 				 .get(null);
+		}else{
+			colores_pedidos = new Color[data.size()];
+			int div = Math.floorDiv(253, data.size());
+			for (int i = 0; i < data.size(); i++)
+			colores_pedidos[i]= new Color(div*i);
+		}
 		 p.setXAxisTitle(xlabel);
 		 p.setYAxisTitle(ylabel);
 		 p.getStyler().setSeriesColors(colores_pedidos);

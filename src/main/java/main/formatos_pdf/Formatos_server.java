@@ -3,6 +3,9 @@ package main.formatos_pdf;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
+
+import javax.xml.transform.TransformerException;
 
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
@@ -21,14 +24,15 @@ import org.springframework.web.bind.annotation.RestController;
 import com.helger.pdflayout.PDFCreationException;
 
 import main.pdf.Insert_filds;
-import main.request.Reportes_json;
+import main.types.Reportes_json;
+import utils.utilidades;
 
 @RestController
 @RequestMapping("/formatos")
 public class Formatos_server {
     @PostMapping
 
-    public ResponseEntity<?> CrearFormatos( @RequestBody Reportes_json user,BindingResult ERROR_ESTRUCTURA){
+    public ResponseEntity<?> CrearFormatos( @RequestBody Reportes_json user,BindingResult ERROR_ESTRUCTURA){ 
 if (ERROR_ESTRUCTURA.hasErrors()) {
     		ArrayList<String> s = new ArrayList<String>();
     		ERROR_ESTRUCTURA.getFieldErrors().forEach( v-> {
@@ -41,12 +45,20 @@ if (ERROR_ESTRUCTURA.hasErrors()) {
         Reportes_json r = user;
         byte[] datos;
         try {
+            HashMap<String,String> metadatos = new HashMap<String,String>();
+
+            metadatos.put("Simag_user_get", r.getUser());
+			metadatos.put("Simag_time_export",  utilidades.getTimeIso());
             informe_metodos m = new informe_metodos(r);
-            datos = m.informe_seleccion().toByteArray();
+        
+             datos = m.informe_seleccion().toByteArray();
             PDDocument d= Insert_filds.Password(Loader.loadPDF(datos),r.getPassword());
+            d= Insert_filds.Metadatos_externos(d, metadatos);
+            d= Insert_filds.InsertQr(d, r.getUser());
             datos=Insert_filds.toBytes(d);
+            System.out.println("Formatos documento");
             return ResponseEntity.ok()
-            .contentType(MediaType.APPLICATION_OCTET_STREAM)
+            .contentType(MediaType.APPLICATION_PDF)
             .contentLength( datos.length)
             .header(HttpHeaders.CONTENT_DISPOSITION,
                     ContentDisposition.attachment()
@@ -54,10 +66,12 @@ if (ERROR_ESTRUCTURA.hasErrors()) {
                         .build().toString())
             .body(datos);
 
-        } catch (IOException | PDFCreationException | IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException e) {
+        } catch (  Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            return ResponseEntity.internalServerError().body("error en el servicio,pdf no pudo ser generado");
+            HashMap m = new HashMap<>();
+            m.put("Error", e.getMessage());
+            return ResponseEntity.internalServerError().body(e);
         }
         
     }

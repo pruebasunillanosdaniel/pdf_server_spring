@@ -47,6 +47,21 @@ public class Cliente_minio {
        //commons-logging.jar
         
     }
+    public  byte[] Get_data_bucket(String formato,String bucket  ) throws Exception  {
+        try (InputStream stream = minioClient.getObject(
+                GetObjectArgs.builder()
+                .bucket( bucket)
+                .object(formato)
+                .build())) {
+               return stream.readAllBytes();
+            }  catch (Exception e) {
+                e.printStackTrace();
+                throw new Exception("Error en la lectura de archivos");
+            } 
+           //commons-logging.jar
+            
+        }
+   
     public void Put_data(InputStream in, String bucket,String Nombre) throws Exception{
    
      try {

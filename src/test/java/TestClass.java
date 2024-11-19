@@ -10,7 +10,7 @@ import com.helger.pdflayout.PDFCreationException;
 
 import main.formatos_pdf.informe_metodos;
 import main.pdf.Insert_filds;
-import main.request.Reportes_json;
+import main.types.Reportes_json;
 
 public class TestClass {
     

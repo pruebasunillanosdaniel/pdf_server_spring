@@ -5,18 +5,18 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collector;
+ 
 import java.util.stream.Collectors;
 
 import javax.imageio.ImageIO;
 
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
-
+ 
 import com.helger.commons.io.resource.ClassPathResource;
 import com.helger.commons.io.streamprovider.ByteArrayInputStreamProvider;
 import com.helger.pdflayout.PDFCreationException;
 import com.helger.pdflayout.PageLayoutPDF;
+import com.helger.pdflayout.base.IPLRenderableObject;
 import com.helger.pdflayout.base.PLColor;
 import com.helger.pdflayout.base.PLPageSet;
 import com.helger.pdflayout.element.hbox.PLHBox;
@@ -43,12 +43,7 @@ public class formato_plantilla {
      
     }
     private void Cabezera() throws IOException {
-        //final float fValue = 10f;
-       // BorderStyleSpec aGray = new BorderStyleSpec(PLColor.GRAY, fValue);
-       //   this.aPS1 = new PLPageSet(new PDRectangle(100, 100)).setID("pageset")
-         //       .setMargin(50, fValue)
-        //        .setFillColor(PLColor.GREEN)
-        //        .setBorder(new BorderSpec(aGray));
+     
         PLImage d= new PLImage (
         ImageIO.read (ClassPathResource.getInputStream ("images/proyecto_logo.png") ),
         750,
@@ -63,9 +58,12 @@ public class formato_plantilla {
         final FontSpec r14b = new FontSpec (PreloadFont.REGULAR_BOLD, 14);
         final FontSpec r10b = new FontSpec (PreloadFont.REGULAR_BOLD, 10);
         PLTable aTable =  null;
-        if (size_fixed==null)
+        System.out.print("size_fixed::");
+
+        System.out.print(size_fixed);
+        if (size_fixed==null  )
         aTable=PLTable.createWithEvenlySizedColumns (cabezera.size()+1)  ;
-        else{
+        else  {
           float [] n = new float[size_fixed.size()];
           for (int i = 0; i < n.length; i++) {
             n[i] = size_fixed.get(i);
@@ -99,10 +97,12 @@ public class formato_plantilla {
 
 
     public void Imagen( ByteArrayInputStream img ,Integer h ,Integer w) throws IOException {
-        PLHBox aHBox = new PLHBox ();   
-        aHBox.addColumn (new PLStreamImage ( new ByteArrayInputStreamProvider(img.readAllBytes()) 
-         , w, h),WidthSpec.abs(100));
-        aPS1.addElement (aHBox);
+      //  PLHBox aHBox = new PLHBox ();   
+        
+        
+         //HBox.addE(0, new PLImage( ImageIO.read(img)), WidthSpec.abs(100));
+        // aHBox.addColumn (   , w, h),);
+        aPS1.addElement ( new PLImage( ImageIO.read(img)));
     } 
     public ByteArrayOutputStream build() throws PDFCreationException, IOException{
         

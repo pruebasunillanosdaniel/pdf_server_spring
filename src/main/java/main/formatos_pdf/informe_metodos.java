@@ -9,7 +9,7 @@ import java.util.List;
 import com.helger.pdflayout.PDFCreationException;
 
 import graficos.PieChar_servidor;
-import main.request.Reportes_json;
+import main.types.Reportes_json;
 
 public class informe_metodos {
 
@@ -60,18 +60,21 @@ public class informe_metodos {
 
 	public ByteArrayOutputStream pie() throws IOException, PDFCreationException, IllegalArgumentException, IllegalAccessException, NoSuchFieldException, SecurityException{
 		formato_plantilla fp = new formato_plantilla();
- 		PieChar_servidor g = new PieChar_servidor(200, 200, r.getTitulo());
+ 		PieChar_servidor g = new PieChar_servidor(500, 500, r.getTitulo());
 		 HashMap<String,Float> img =new HashMap<String,Float>();
-		
-		 if (r.getDatos().get(0).size()!=1  || !probar_sizedatos()  )
+		 System.out.println(r.getDatos().size());
+		 if (r.getDatos().size()!=1  || !probar_sizedatos()  )
 		 	throw new IOException("tamaño superior al indicado");
 		  for (int i = 0; i < r.getDatos().get(0).size(); i++) {
 				img.put(r.getCabezera().get(i), Float.valueOf(r.getDatos().get(0).get(i)));
 			}
-		g.Add( img, new String[]{"RED","BLUE"}, r.getTitulo(), r.getTitulo());
-		fp.Imagen(new ByteArrayInputStream(g.Return_Jpg().toByteArray()), 200, 500);
-		fp.Celdas(r.getCabezera() ,  r.getDatos(),  size_table
-		);
+		String[] c= new String[]{};
+		if(r.getColores()!=null){
+			c=r.getColores().toArray(new String[0]);
+		}
+		g.Add( img, c  , r.getTitulo(), r.getTitulo());
+		fp.Imagen(new ByteArrayInputStream(g.Return_Jpg().toByteArray()), 500, 500);
+		fp.Celdas(r.getCabezera() ,  r.getDatos(),  r.getSizes() );
 		//datos.values().stream().map(s->Float.toString(s)).collect(Collectors.toList()) );
 		return fp.build();
 	}
@@ -80,7 +83,7 @@ public class informe_metodos {
 		formato_plantilla fp = new formato_plantilla();
  		 if ( !probar_sizedatos()  )
 		 	throw new IOException("tamaño superior al indicado");  
-		fp.Celdas(r.getCabezera() ,r.getDatos(),size_table);
+		fp.Celdas(r.getCabezera() ,r.getDatos(),this.r.getSizes());
  		return fp.build();
 	}
 
