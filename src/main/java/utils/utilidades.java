@@ -3,7 +3,7 @@ package utils;
 
 import java.util.Date;
 import java.util.TimeZone;
-
+import java.awt.image.BufferedImage;
 import javax.imageio.ImageTranscoder;
 import javax.imageio.ImageTypeSpecifier;
 import javax.imageio.ImageWriteParam;
@@ -11,8 +11,9 @@ import javax.imageio.metadata.IIOMetadata;
 
 import org.apache.batik.transcoder.TranscoderInput;
 
-import java.io.FileInputStream;
-import java.io.IOException;
+ 
+import java.io.ByteArrayInputStream;
+ 
 import java.text.SimpleDateFormat;
 
 public class utilidades {
@@ -26,10 +27,17 @@ public class utilidades {
         return text;
     }
 
-    public static void getBufferrider(){
-         try {
+    public static void getBufferrider( byte[] svgfile ){
+          BufferedImage[] imagePointer = new BufferedImage[1];
 
-        TranscoderInput input = new TranscoderInput(new FileInputStream(svgFile));
+        String css = "svg {" +
+        "shape-rendering: geometricPrecision;" +
+        "text-rendering:  geometricPrecision;" +
+        "color-rendering: optimizeQuality;" +
+        "image-rendering: optimizeQuality;" +
+        "}";
+
+        TranscoderInput input = new TranscoderInput(new ByteArrayInputStream(svgfile));
 
         ImageTranscoder t = new ImageTranscoder() {
 
@@ -46,13 +54,7 @@ public class utilidades {
             }
  
         };
-        t.setTranscodingHints(transcoderHints);
-        t.transcode(input, null);
-    }
-    catch (TranscoderException ex) {
-        // Requires Java 6
-        ex.printStackTrace();
-        throw new IOException("Couldn't convert " + svgFile);
-    }
-    } 
+     }
+    
+   
 }

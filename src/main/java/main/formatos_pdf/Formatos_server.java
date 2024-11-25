@@ -21,6 +21,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.helger.pdflayout.PDFCreationException;
 
 import main.pdf.Insert_filds;
@@ -32,11 +34,16 @@ import utils.utilidades;
 public class Formatos_server {
     @PostMapping
 
-    public ResponseEntity<?> CrearFormatos( @RequestBody Reportes_json user,BindingResult ERROR_ESTRUCTURA){ 
+    public ResponseEntity<?> CrearFormatos( @RequestBody Reportes_json user,BindingResult ERROR_ESTRUCTURA) throws JsonProcessingException{ 
 if (ERROR_ESTRUCTURA.hasErrors()) {
     		ArrayList<String> s = new ArrayList<String>();
-    		ERROR_ESTRUCTURA.getFieldErrors().forEach( v-> {
+            ObjectMapper mm = new ObjectMapper();
+            String ss =mm.writeValueAsString(user);
+            System.out.println(ss);
+     		ERROR_ESTRUCTURA.getFieldErrors().forEach( v-> {
 				s.add(v.getDefaultMessage())  ;
+                s.add(v.getField())  ;
+                System.err.println(v.getField());
 				System.err.println("Error->"+v.getDefaultMessage());
 			 });
     		return new ResponseEntity<> ( s,HttpStatus.BAD_REQUEST  );

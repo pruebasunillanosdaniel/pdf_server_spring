@@ -3,9 +3,12 @@ package main.formatos_pdf;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
- 
+import java.awt.geom.AffineTransform;
+import java.awt.image.AffineTransformOp;
+import java.awt.image.BufferedImage;
 import java.util.stream.Collectors;
 
 import javax.imageio.ImageIO;
@@ -58,10 +61,8 @@ public class formato_plantilla {
         final FontSpec r14b = new FontSpec (PreloadFont.REGULAR_BOLD, 14);
         final FontSpec r10b = new FontSpec (PreloadFont.REGULAR_BOLD, 10);
         PLTable aTable =  null;
-        System.out.print("size_fixed::");
-
-        System.out.print(size_fixed);
-        if (size_fixed==null  )
+ 
+         if (size_fixed==null  )
         aTable=PLTable.createWithEvenlySizedColumns (cabezera.size()+1)  ;
         else  {
           float [] n = new float[size_fixed.size()];
@@ -72,7 +73,7 @@ public class formato_plantilla {
         }
        
         aTable.setHeaderRowCount (1);
-        aTable.setMargin (5);
+        aTable.setMargin (1);
  
         ArrayList <PLTableCell> o = new ArrayList<PLTableCell>() ;
         o.add(    new PLTableCell (new PLText ("N°", r14b).setPadding (1) .setFillColor (PLColor.GRAY)));
@@ -96,19 +97,38 @@ public class formato_plantilla {
     } 
 
 
-    public void Imagen( ByteArrayInputStream img ,Integer h ,Integer w) throws IOException {
+    public void Imagen( InputStream img  ) throws IOException {
       //  PLHBox aHBox = new PLHBox ();   
         
         
          //HBox.addE(0, new PLImage( ImageIO.read(img)), WidthSpec.abs(100));
         // aHBox.addColumn (   , w, h),);
-        aPS1.addElement ( new PLImage( ImageIO.read(img)));
+        BufferedImage  before = ImageIO.read(img);
+        //int w = before.getWidth();
+        //int h = before.getHeight();
+        //BufferedImage after = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        //AffineTransform at = new AffineTransform();
+        //at.scale(0.5, 0.5);
+        //AffineTransformOp scaleOp = 
+         //  new AffineTransformOp(at, AffineTransformOp.TYPE_BILINEAR);
+        //after = scaleOp.filter(before, after);
+
+        aPS1.addElement ( new PLImage(before ));
     } 
+
+
+    public void Add_parrafo(String parafo ,int tam ){
+
+        FontSpec f = new FontSpec(PreloadFont.MONOSPACE, tam);
+        PLText texto = new PLText(parafo, f);
+        aPS1.addElement (  texto);
+
+    }
     public ByteArrayOutputStream build() throws PDFCreationException, IOException{
         
-        final FontSpec r10 = new FontSpec (PreloadFont.REGULAR, 10);
+        //final FontSpec r10 = new FontSpec (PreloadFont.REGULAR, 10);
         Cabezera();
-        aPS1.addElement (new PLText ("Elemento " , r10).setMargin (10, 10));
+        //aPS1.addElement (new PLText ("Elemento " , r10).setMargin (10, 10));
 
         this.aPageLayout.addPageSet (this.aPS1);
        ByteArrayOutputStream b = new ByteArrayOutputStream();

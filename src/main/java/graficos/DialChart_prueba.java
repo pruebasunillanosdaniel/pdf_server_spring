@@ -1,7 +1,7 @@
 package graficos;
 
 import java.awt.Color;
-import java.util.HashMap;
+import java.util.Map;
 import java.util.Map.Entry;
 
 import org.knowm.xchart.DialChart;
@@ -14,12 +14,12 @@ public class DialChart_prueba extends Graficos_servidor {
 
 	}
 
-	public void Add(HashMap<String, Float> data, String[] colores, String xlabel, String ylabel)
+	public void Add(Map<String, Float> data, String[] colores, String xlabel, String ylabel)
 			throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException,
 			SecurityException {
 		// TODO Auto-generated method stub
 		for (Entry<String, Float> u : data.entrySet()) {
-			((DialChart) p).addSeries(u.getKey(), u.getValue(), "  ");
+			((DialChart) p).addSeries(u.getKey(), u.getValue(), u.getKey());
 		}
 
 		Color[] colores_pedidos = new Color[colores.length];

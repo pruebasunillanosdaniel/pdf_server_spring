@@ -14,7 +14,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Data
-public class Reportes_json {
+public class Reportes_json  {
   	@NotNull(message = "Datos no enviados correctamente")
 	private List< List<String>> datos;
 	@NotNull(message = "cabezera no enviados correctamente")
