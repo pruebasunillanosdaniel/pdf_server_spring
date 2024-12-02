@@ -58,8 +58,8 @@ public class formato_plantilla {
     }
 
     public void Celdas(List<String> cabezera,List<List<String>> datos,List<Float> size_fixed) {
-        final FontSpec r14b = new FontSpec (PreloadFont.REGULAR_BOLD, 14);
-        final FontSpec r10b = new FontSpec (PreloadFont.REGULAR_BOLD, 10);
+        final FontSpec r14b = new FontSpec (PreloadFont.MONOSPACE, 14);
+        final FontSpec r10b = new FontSpec (PreloadFont.MONOSPACE, 10);
         PLTable aTable =  null;
  
          if (size_fixed==null  )
